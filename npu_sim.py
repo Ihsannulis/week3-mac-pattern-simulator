@@ -50,6 +50,9 @@ def input_grid() -> list[list[int]]:
                 print(f"  Invalid input: {err}. Please try again.")
     return grid
 
+def draw_grid(grid: list[list[int]]) -> None:
+    for row in grid:
+        print(" ".join("■" if cell == 1 else "□" for cell in row))
 
 # --- Level 2: MAC Score and Classification ---
 def validate_grid(grid) -> None:
@@ -107,6 +110,8 @@ def save_json(path: str, data: dict) -> None:
 # --- Menu Modes ---
 def mode_user_input() -> None:
     grid = input_grid()
+    print("\n[Pattern Preview]")
+    draw_grid(grid)
     result, scores = classify(grid)
 
     print(f"[MAC score] X={scores['X']}, +={scores['+']}")
